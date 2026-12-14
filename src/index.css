@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, Cambria, serif;
+  --font-script: "Allura", cursive;
+
+  --color-berry-50: #FFF5F8;
+  --color-berry-100: #FCEAF1;
+  --color-berry-200: #F8D0E0;
+  --color-berry-300: #F0A6C4;
+  --color-berry-400: #E26E9F;
+  --color-berry-500: #C82E6F;
+  --color-berry-600: #AD225C;
+  --color-berry-700: #8D1B4B;
+  --color-mauve-500: #8D5A6B;
+  --color-obsidian: #151114;
+  --color-ink: #1C1619;
+  --color-ink-muted: #5C5056;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #ffffff;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+/* Signature floating soap bubbles along the hero transition */
+@keyframes bubbleRise {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.92);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(6px, -18px, 0) scale(1.03);
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(-5px, -46px, 0) scale(1.08);
+    opacity: 0;
+  }
+}
+
+@keyframes bubbleDriftGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4px, -10px, 0) scale(1.04);
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.bubble-rise {
+  animation: bubbleRise var(--bubble-duration, 7s) ease-in-out var(--bubble-delay, 0s) infinite;
+}
+
+.bubble-bob {
+  animation: bubbleDriftGentle var(--bubble-duration, 5.5s) ease-in-out var(--bubble-delay, 0s) infinite;
+}
+
+.sparkle-twinkle {
+  animation: sparkleTwinkle 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble-rise,
+  .bubble-bob,
+  .sparkle-twinkle {
+    animation: none !important;
+  }
+}
+
+/* Soap bubble glossy shell */
+.soap-bubble {
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.45) 18%,
+    rgba(252, 224, 236, 0.22) 55%,
+    rgba(200, 46, 111, 0.14) 84%,
+    rgba(255, 255, 255, 0.78) 100%
+  );
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.95),
+    inset -2px -3px 6px rgba(200, 46, 111, 0.16),
+    0 4px 14px rgba(21, 17, 20, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
